@@ -1,0 +1,9 @@
+#SPDX-License-Identifier: MIT-0
+---
+# handlers file for role1
+- name: restart ntp service
+  ansible.builtin.service:
+     name: chronyd
+     state: restarted
+     enabled: yes
+  when: ansible_distribution == "CentOS"

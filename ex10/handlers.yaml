@@ -1,0 +1,27 @@
+- name: Install ntp server
+  hosts: webservers
+  tasks:
+    - name: Install ntp server
+      ansible.builtin.yum:
+        name: "{{item}}"
+        state: present
+      when: ansible_distribution == "CentOS"
+      loop:
+        - chrony
+
+    - name: edit chrony config
+      ansible.builtin.template:
+        src: templates/ntp_conf_centos
+        dest: /etc/chrony.conf
+        backup: yes
+      when: ansible_distribution == "CentOS"
+      notify:
+        - restart ntp service
+
+  handlers:
+    - name: restart ntp service
+      ansible.builtin.service:
+        name: chronyd
+        state: restarted
+        enabled: yes
+      when: ansible_distribution == "CentOS"

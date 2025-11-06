@@ -1,0 +1,39 @@
+- name: Web Setup
+  hosts: webservers
+    #gather_facts: false
+    #vars:
+    # webServiceName: httpd
+
+  tasks:
+    - debug: 
+        msg: "the web service name is {{webServiceName}}"
+    - name: Install http service
+      yum: 
+        name: "{{webServiceName}}"
+        state: present
+    - name: Print varUsed
+      debug:
+        var: varUsed
+
+- name: DB Setup
+  hosts: dbservers
+    #vars:
+    #srcVariable: playbook
+    #dbServerName: mariadb-server
+
+  tasks:
+    - debug:
+        var: dbServerName
+    - name: Install mariadb server
+      yum: 
+        name: "{{dbServerName}}"
+        state: present
+      register: dbout
+
+    - name: Print DB result
+      debug: 
+        var: dbout
+
+    - name: Print variable source
+      debug: 
+        var: srcVariable

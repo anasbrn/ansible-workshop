@@ -1,0 +1,30 @@
+- name: Web Setup
+  hosts: webservers
+  vars:
+    webServiceName: httpd
+
+  tasks:
+    - debug: 
+        msg: "the web service name is {{webServiceName}}"
+    - name: Install http service
+      yum: 
+        name: "{{webServiceName}}"
+        state: present
+
+- name: DB Setup
+  hosts: dbservers
+  vars:
+    dbServerName: mariadb-server
+
+  tasks:
+    - debug:
+        var: dbServerName
+    - name: Install mariadb server
+      yum: 
+        name: "{{dbServerName}}"
+        state: present
+      register: dbout
+
+    - name: Print DB result
+      debug: 
+        var: dbout

@@ -1,0 +1,25 @@
+- name: create keypair & ec2
+  hosts: localhost
+  
+  tasks:
+    - name: create keypair
+      amazon.aws.ec2_key:
+        name: keypair_test
+          # ignore displaying private_key in log using no_log: true
+      no_log: true
+      register: aws_ec2_keypair
+
+    - name: save keypair
+      copy:
+        content: "{{aws_ec2_keypair.key.private_key}}"
+        dest: ./test-keypair
+      when: aws_ec2_keypair.changed == true
+
+
+    - name: create ec2 instance
+      amazon.aws.ec2_instance:
+        name: "ec2-test-instance"
+        key_name: "keypair_test"
+        instance_type: t2.micro
+        security_group: default
+        image_id: ami-0157af9aea2eef346

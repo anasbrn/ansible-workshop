@@ -1,0 +1,26 @@
+- name: Print some fact variables
+  hosts: webservers
+  tasks:
+    - name: Print OS name
+      ansible.builtin.debug:
+        var: ansible_distribution
+
+    - name: Print total memory
+      ansible.builtin.debug:
+        var: ansible_memory_mb.real.total
+
+    - name: Print free memory
+      ansible.builtin.debug:
+        var: ansible_memory_mb.real.free
+
+    - name: Install appache service ubuntu
+      ansible.builtin.apt:
+        name: apache2
+        state: present
+      when: ansible_distribution == "Ubuntu"
+
+    - name: Install http sercice on CentOS
+      ansible.builtin.yum:
+        name: httpd
+        state: present
+      when: ansible_distribution == "CentOS"

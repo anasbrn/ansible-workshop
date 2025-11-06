@@ -1,0 +1,17 @@
+- name: Web Setup
+  hosts: webservers
+
+  tasks:
+    - name: Install http service
+      yum: 
+        name: httpd
+        state: present
+
+- name: DB Setup
+  hosts: dbservers
+
+  tasks:
+    - name: Install mariadb server
+      yum: 
+        name: mariadb-server
+        state: present

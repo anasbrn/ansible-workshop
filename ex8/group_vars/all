@@ -1,0 +1,4 @@
+dbServerName: mariadb-server
+webServiceName: httpd
+srcVariable: group_vars
+varUsed: using group_var/all
